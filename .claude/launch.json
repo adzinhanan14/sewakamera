@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "lokal", "runtimeExecutable": "node", "runtimeArgs": ["scripts/lokal.mjs"], "port": 5173 },
+    { "name": "supabase", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5174", "--strictPort"], "port": 5174 }
+  ]
+}
