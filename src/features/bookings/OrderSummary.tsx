@@ -1,4 +1,5 @@
 import { formatRupiah } from '../../lib/format'
+import { FotoAlat } from './FotoAlat'
 import { kelompokkan, type Booking } from './queries'
 
 export function OrderSummary({ b }: { b: Booking }) {
@@ -7,8 +8,9 @@ export function OrderSummary({ b }: { b: Booking }) {
     <div className="num">
       <ul className="divide-y divide-line border-y border-line">
         {kelompokkan(b.booking_items).map((g) => (
-          <li key={g.productId} className={baris}>
-            <span><span className="font-semibold">{g.nama}</span><span className="block text-sm text-muted">{g.qty} unit, {b.days} hari, {formatRupiah(g.harga)} per hari</span></span>
+          <li key={g.productId} className="flex items-center gap-4 py-3">
+            <FotoAlat productId={g.productId} className="w-16 sm:w-20" />
+            <span className="min-w-0 grow"><span className="font-semibold">{g.nama}</span><span className="block text-sm text-muted">{g.qty} unit, {b.days} hari, {formatRupiah(g.harga)} per hari</span></span>
             <span>{formatRupiah(g.harga * g.qty * b.days)}</span>
           </li>
         ))}

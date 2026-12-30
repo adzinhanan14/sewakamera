@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { Photo } from '../../components/Photo'
 import { Button } from '../../components/ui/Button'
 import { Dialog } from '../../components/ui/Dialog'
-import { Input } from '../../components/ui/Field'
+import { Input, InputFile } from '../../components/ui/Field'
 import { useToast } from '../../components/ui/toast-context'
 import { pesanError } from '../../lib/errors'
 import { supabase } from '../../lib/supabase'
@@ -74,7 +74,7 @@ export function PhotoManager({ p }: { p: AdminProduct }) {
         </ul>
       )}
       <div className="mt-6 grid max-w-3xl items-start gap-5 sm:grid-cols-2">
-        <Input ref={input} label="Foto baru" type="file" accept="image/jpeg,image/png,image/webp" hint="JPG, PNG, atau WebP. Maksimal 2 MB." error={galat.file} onChange={(e) => { setFile(e.target.files?.[0] ?? null); setGalat({}) }} />
+        <InputFile ref={input} label="Foto baru" namaFile={file?.name} kosong="Belum ada foto dipilih" accept="image/jpeg,image/png,image/webp" hint="JPG, PNG, atau WebP. Maksimal 2 MB." error={galat.file} onChange={(e) => { setFile(e.target.files?.[0] ?? null); setGalat({}) }} />
         <Input label="Teks alternatif" value={alt} onChange={(e) => setAlt(e.target.value)} hint="Dibacakan untuk pengguna pembaca layar." error={galat.alt} />
       </div>
       <Button className="mt-4" loading={sibuk && !hapus} onClick={() => void unggah()}><Upload className="size-4" aria-hidden />Unggah foto</Button>

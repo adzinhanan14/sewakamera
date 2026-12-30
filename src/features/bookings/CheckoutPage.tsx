@@ -10,6 +10,7 @@ import { formatRentang, formatRupiah } from '../../lib/format'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../auth/auth-context'
 import { useCart } from '../cart/useCart'
+import { FotoAlat } from './FotoAlat'
 
 export default function CheckoutPage() {
   const c = useCart()
@@ -54,10 +55,10 @@ export default function CheckoutPage() {
                 </section>
                 <section>
                   <h2 className="text-xl">Alat</h2>
-                  <ul className="num mt-2 divide-y divide-line">
+                  <ul className="num mt-3 divide-y divide-line border-y border-line">
                     {c.lines.map((l) => (
                       <li key={l.productId} className="py-3">
-                        <div className="flex justify-between gap-4"><span><strong>{l.product?.name ?? 'Alat tidak tersedia'}</strong><span className="block text-sm text-muted">{l.qty} unit</span></span>{l.product && <span>{formatRupiah(l.product.daily_price * l.qty * c.hari)}</span>}</div>
+                        <div className="flex items-center gap-4"><FotoAlat productId={l.productId} className="w-16 sm:w-20" /><span className="min-w-0 grow"><strong>{l.product?.name ?? 'Alat tidak tersedia'}</strong><span className="block text-sm text-muted">{l.qty} unit</span></span>{l.product && <span>{formatRupiah(l.product.daily_price * l.qty * c.hari)}</span>}</div>
                         {l.masalah && <p className="mt-1 font-medium text-bad">{l.masalah}</p>}
                       </li>
                     ))}

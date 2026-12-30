@@ -54,10 +54,10 @@ export function PublicLayout() {
           <nav aria-label="Kategori alat"><h2 className="mb-1 text-base">Alat</h2>{KATEGORI.map(([slug, nama]) => <Link key={slug} to={`/katalog?kategori=${slug}`} className={tautanKaki}>{nama}</Link>)}</nav>
           <nav aria-label="Bantuan"><h2 className="mb-1 text-base">Bantuan</h2><Link to="/#cara-sewa" className={tautanKaki}>Cara sewa</Link><Link to="/#aturan" className={tautanKaki}>Aturan dan denda</Link><Link to="/pesanan" className={tautanKaki}>Cek pesanan</Link></nav>
         </div>
-        <div className="container-page flex flex-wrap items-center justify-between gap-x-4 border-t border-line py-3 text-sm text-muted">
+        <div className="container-page"><div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-line py-3 text-sm text-muted">
           <p>Project portofolio. Pembayaran di website ini hanya simulasi.</p>
           <button type="button" className="min-h-11 font-semibold text-ink underline underline-offset-4" onClick={() => setFoto(true)}>Kredit foto</button>
-        </div>
+        </div></div>
       </footer>
       <Dialog open={menu} onClose={() => setMenu(false)} title="Menu">
         {user && <p className="mb-2 text-muted">Masuk sebagai <strong className="text-ink">{profile?.full_name || user.email}</strong></p>}

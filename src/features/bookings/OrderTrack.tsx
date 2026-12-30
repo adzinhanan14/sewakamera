@@ -11,7 +11,7 @@ export function OrderTrack({ status }: { status: BookingStatus }) {
       {LANGKAH.map(([s, label], i) => {
         const lewat = i <= kini
         return (
-          <li key={s} aria-current={i === kini ? 'step' : undefined} className="relative flex flex-1 items-center gap-3 sm:flex-col sm:items-start">
+          <li key={s} aria-current={i === kini ? 'step' : undefined} className="relative flex flex-1 items-center gap-3 last:flex-none sm:flex-col sm:items-start">
             {i < LANGKAH.length - 1 && (
               <span aria-hidden className="absolute top-7 bottom-[-20px] left-[13px] w-0.5 overflow-hidden bg-line sm:top-[13px] sm:right-0 sm:bottom-auto sm:left-7 sm:h-0.5 sm:w-auto">
                 <span className={`block size-full origin-top bg-ink transition-transform duration-500 sm:origin-left ${i < kini ? 'scale-100' : 'scale-y-0 sm:scale-x-0 sm:scale-y-100'}`} />

@@ -20,6 +20,21 @@ export function Input({ label, error, hint, className = '', ...rest }: FieldProp
   const id = useId()
   return <Bungkus id={id} label={label} error={error} hint={hint}><input {...aria(id, { label, error, hint })} className={`${kontrol} ${className}`} {...rest} /></Bungkus>
 }
+/** Pemilih file dengan teks Indonesia. Teks bawaan browser mengikuti bahasa browser, jadi diganti. */
+export function InputFile({ label, error, hint, namaFile, kosong, ...rest }: FieldProps & { namaFile?: string; kosong: string } & Omit<ComponentProps<'input'>, 'type'>) {
+  const id = useId()
+  return (
+    <Bungkus id={id} label={label} error={error} hint={hint}>
+      <div className="group relative">
+        <input {...aria(id, { label, error, hint })} type="file" className="peer absolute inset-0 z-10 size-full cursor-pointer opacity-0" {...rest} />
+        <div aria-hidden className="flex min-h-11 items-center gap-3 rounded-control border border-control bg-surface p-1 pr-3 transition-colors duration-150 group-hover:border-ink peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink peer-aria-invalid:border-bad">
+          <span className="shrink-0 rounded-[4px] bg-sunk px-3 py-1.5 text-sm font-semibold">Pilih file</span>
+          <span className={`truncate ${namaFile ? '' : 'text-muted'}`}>{namaFile ?? kosong}</span>
+        </div>
+      </div>
+    </Bungkus>
+  )
+}
 export function Select({ label, error, hint, className = '', ...rest }: FieldProps & ComponentProps<'select'>) {
   const id = useId()
   return <Bungkus id={id} label={label} error={error} hint={hint}><select {...aria(id, { label, error, hint })} className={`${kontrol} ${className}`} {...rest} /></Bungkus>

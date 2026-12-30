@@ -65,7 +65,7 @@ export default function CalendarPage() {
                     <div className="sticky left-0 col-span-full border-b border-line bg-sunk"><span className="sticky left-0 inline-block px-3 py-1 text-sm font-bold">{p.name}</span></div>
                     {p.units.map((u) => (
                       <Fragment key={u.id}>
-                        <div className="sticky left-0 z-10 flex min-h-12 flex-col justify-center border-r border-b border-line bg-surface px-3 text-sm leading-tight">{u.serial_number}{u.status !== 'available' && <span className="text-bad">{LABEL_UNIT[u.status]}</span>}</div>
+                        <div className="sticky left-0 z-10 flex min-h-12 flex-col justify-center border-r border-b border-line bg-surface px-3 text-xs leading-tight sm:text-sm">{u.serial_number}{u.status !== 'available' && <span className="text-bad">{LABEL_UNIT[u.status]}</span>}</div>
                         <div className="relative col-span-14 grid grid-cols-subgrid border-b border-line">
                           {tanggal.map((t, i) => <span key={t} aria-hidden style={{ gridColumn: i + 1, gridRow: 1 }} className={`border-r border-line last:border-r-0 ${t === today ? 'bg-sunk' : ''}`} />)}
                           {blok(u.id).map(({ b, dari, ke, jenis, label }) => (
