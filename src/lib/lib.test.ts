@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hariIni, hariTelat, hitungHariSewa, rentangValid } from './dates'
+import { hariIni, hariTelat, hitungHariSewa, pilihanCepat, rentangValid } from './dates'
 import { pesanError } from './errors'
 import { formatRentang, formatRupiah, formatTanggal } from './format'
 import { tujuanAman } from './redirect'
@@ -51,5 +51,17 @@ describe('tujuan setelah masuk', () => {
   it('hanya menerima alamat di website ini', () => {
     expect(tujuanAman('/checkout?x=1')).toBe('/checkout?x=1')
     for (const jahat of ['https://jahat.com', '//jahat.com', '/\\jahat.com', 'javascript:alert(1)', null]) expect(tujuanAman(jahat)).toBe('/')
+  })
+})
+
+describe('pilihan tanggal cepat', () => {
+  it('akhir pekan selalu Sabtu sampai Minggu yang belum lewat', () => {
+    const pekan = (today: string) => { const p = pilihanCepat(today)[1]!; return [p.a, p.b] }
+    expect(pekan('2026-12-30')).toEqual(['2027-01-02', '2027-01-03']) // Rabu
+    expect(pekan('2027-01-02')).toEqual(['2027-01-02', '2027-01-03']) // Sabtu
+    expect(pekan('2027-01-03')).toEqual(['2027-01-09', '2027-01-10']) // Minggu
+  })
+  it('semua pilihan lolos aturan sewa', () => {
+    for (const p of pilihanCepat('2026-12-30')) expect(rentangValid(p.a, p.b, '2026-12-30')).toBe(true)
   })
 })

@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { MailCheck } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router'
 import { z } from 'zod'
@@ -38,6 +38,16 @@ const demo = [
   ['Admin', import.meta.env.VITE_DEMO_ADMIN as string | undefined],
 ].flatMap(([peran, v]) => (v?.includes(':') ? [{ peran: peran!, email: v.slice(0, v.indexOf(':')), password: v.slice(v.indexOf(':') + 1) }] : []))
 
+/** Semua akun kembali ke halaman yang tadi dituju, atau beranda. Admin diberi tahu letak dashboardnya. */
+function SudahMasuk({ ke, admin }: { ke: string; admin: boolean }) {
+  const toast = useToast()
+  const sudah = useRef(false)
+  useEffect(() => {
+    if (admin && !ke.startsWith('/admin') && !sudah.current) { sudah.current = true; toast('Kamu masuk sebagai admin. Dashboard bisa dibuka dari menu.') }
+  }, [admin, ke, toast])
+  return <Navigate to={ke} replace />
+}
+
 const skemaMasuk = z.object({ email, password: z.string().min(1, 'Isi password') })
 export function MasukPage() {
   const { user, loading, isAdmin } = useAuth()
@@ -45,7 +55,7 @@ export function MasukPage() {
   const lanjut = params.get('lanjut')
   const [galat, setGalat] = useState('')
   const f = useForm({ resolver: zodResolver(skemaMasuk), defaultValues: { email: '', password: '' } })
-  if (user && !loading) return <Navigate to={tujuanAman(lanjut, isAdmin ? '/admin' : '/')} replace />
+  if (user && !loading) return <SudahMasuk ke={tujuanAman(lanjut)} admin={isAdmin} />
 
   const kirim = f.handleSubmit(async (v) => {
     setGalat('')

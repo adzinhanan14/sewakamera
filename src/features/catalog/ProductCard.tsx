@@ -22,17 +22,17 @@ export function ProductCard({ product: p, stok, i }: { product: Product; stok: S
   return (
     <article className="group relative flex h-full flex-col rounded-panel border border-line bg-surface transition-colors duration-150 hover:border-ink">
       <div ref={foto} className="relative overflow-hidden rounded-t-[9px]">
-        <Photo image={p.product_images[0]} priority={i < 3} sizes="(min-width: 1024px) 370px, (min-width: 640px) 46vw, 92vw"
+        <Photo image={p.product_images[0]} priority={i < 3} sizes="(min-width: 1024px) 370px, 46vw"
           className="aspect-4/3 w-full" style={pindah ? { viewTransitionName: 'foto-alat' } : undefined} />
       </div>
-      <StockTag productId={p.id} stok={stok} adaTanggal={adaTanggal} tanggal={`${start}${end}`} i={i} className="absolute top-3 left-3" />
-      <div className="flex grow flex-col p-4">
-        <h3 className="text-lg">
+      <StockTag productId={p.id} stok={stok} adaTanggal={adaTanggal} tanggal={`${start}${end}`} i={i} className="absolute top-2 left-2 sm:top-3 sm:left-3" />
+      <div className="flex grow flex-col p-3 sm:p-4">
+        <h3 className="text-base sm:text-lg">
           <Link to={ke} viewTransition className="after:absolute after:inset-0 after:rounded-panel focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-ink">{p.name}</Link>
         </h3>
         <p className="text-sm text-muted">{p.brand}</p>
-        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
-          <p className="num"><strong className="text-lg">{formatRupiah(p.daily_price)}</strong> <span className="text-sm text-muted">per hari</span></p>
+        <div className="mt-auto flex flex-col gap-2.5 pt-3 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:pt-4">
+          <p className="num"><strong className="text-lg">{formatRupiah(p.daily_price)}</strong> <span className="inline-block text-sm whitespace-nowrap text-muted">per hari</span></p>
           <Button size="sm" className="relative z-10 min-h-11" disabled={adaTanggal && (!stok.data || sisa < 1)} aria-label={`Tambah ${p.name} ke keranjang`}
             onClick={() => {
               if (!adaTanggal) return openDates()

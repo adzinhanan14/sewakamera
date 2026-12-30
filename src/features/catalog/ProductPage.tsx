@@ -11,6 +11,7 @@ import { formatRupiah } from '../../lib/format'
 import { terbangKeKeranjang } from '../cart/fly'
 import { useRental } from '../cart/rental-context'
 import { DateBar } from './DateBar'
+import { ProductCard } from './ProductCard'
 import { StockTag } from './StockTag'
 import { daftarSpesifikasi, useAvailability, useProducts, type Product } from './queries'
 
@@ -23,9 +24,22 @@ export default function ProductPage() {
       <Link to="/katalog" className="mb-4 inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline"><ArrowLeft className="size-4" aria-hidden />Kembali ke katalog</Link>
       {produk.isPending ? <Loading label="Memuat alat"><div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]"><Skeleton className="aspect-4/3" /><Skeleton className="h-96" /></div></Loading>
         : produk.isError ? <ErrorState error={produk.error} onRetry={() => void produk.refetch()} />
-        : p ? <Detail key={p.id} p={p} />
+        : p ? <><Detail key={p.id} p={p} /><Lainnya p={p} semua={produk.data} /></>
         : <EmptyState utama icon={<PackageX />} title="Alat tidak ditemukan" action={<ButtonLink to="/katalog" variant="primary">Lihat katalog</ButtonLink>}>Alat ini sudah tidak disewakan atau alamatnya salah.</EmptyState>}
     </main>
+  )
+}
+
+function Lainnya({ p, semua }: { p: Product; semua: Product[] }) {
+  const { start, end } = useRental()
+  const stok = useAvailability(start, end)
+  const daftar = semua.filter((x) => x.id !== p.id && x.category_id === p.category_id).slice(0, 3)
+  if (!daftar.length) return null
+  return (
+    <section className="mt-12 border-t border-line pt-8 lg:mt-16">
+      <h2 className="text-2xl">{p.categories?.name ?? 'Alat'} lainnya</h2>
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 max-lg:[&>*:nth-child(3)]:hidden lg:grid-cols-3">{daftar.map((x, i) => <ProductCard key={x.id} product={x} stok={stok} i={i + 3} />)}</div>
+    </section>
   )
 }
 
@@ -88,14 +102,18 @@ function Detail({ p }: { p: Product }) {
                 <div className={`${baris} text-lg font-bold`}><dt>Estimasi total</dt><dd><span key={jumlah * hari} className="tick">{formatRupiah((p.daily_price * hari + p.deposit) * jumlah)}</span></dd></div>
               </dl>
             )}
-            <div className="mt-4 space-y-3">
-              {!adaTanggal ? <Button variant="primary" size="lg" className="w-full" onClick={openDates}>Pilih tanggal sewa</Button> : (
-                <Button variant="primary" size="lg" className="w-full" disabled={!stok.data || sisa < 1} onClick={() => {
+            {/* Di HP tombol ini menempel di bawah layar supaya tidak perlu dicari. */}
+            <div data-bar-bawah className="flex items-center gap-4 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:border-t max-lg:border-line max-lg:bg-surface max-lg:px-4 max-lg:pt-3 max-lg:pb-[max(12px,env(safe-area-inset-bottom))] lg:mt-4">
+              <p className="num shrink-0 leading-tight lg:hidden"><strong className="block text-lg">{formatRupiah(p.daily_price * (adaTanggal ? jumlah * hari : 1))}</strong><span className="text-sm text-muted">{adaTanggal ? `sewa ${hari} hari` : 'per hari'}</span></p>
+              {!adaTanggal ? <Button variant="primary" size="lg" className="w-full min-w-0 px-3 max-sm:text-base" onClick={openDates}>Pilih tanggal sewa</Button> : (
+                <Button variant="primary" size="lg" className="w-full min-w-0 px-3 max-sm:text-base" disabled={!stok.data || sisa < 1} onClick={() => {
                   add(p.id, jumlah); setQty(1)
                   terbangKeKeranjang(foto.current?.querySelector('img'))
                   toast(`${jumlah} ${p.name} masuk ke keranjang`)
-                }}><ShoppingBag className="size-5" aria-hidden />Tambah ke keranjang</Button>
+                }}><ShoppingBag className="size-5 shrink-0 max-sm:hidden" aria-hidden />Tambah ke keranjang</Button>
               )}
+            </div>
+            <div className="mt-3 space-y-3 empty:hidden">
               {stok.data && kosong === 0 && <p className="text-bad">Semua unit sudah dipesan untuk tanggal ini. Coba tanggal lain.</p>}
               {diKeranjang > 0 && <p className="text-muted">{diKeranjang} unit sudah ada di <Link className="font-semibold text-ink underline underline-offset-4" to="/keranjang">keranjang</Link>.</p>}
               {stok.isError && <Button onClick={() => void stok.refetch()}>Cek stok lagi</Button>}

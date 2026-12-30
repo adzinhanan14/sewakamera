@@ -18,6 +18,17 @@ export const hitungHariSewa = (start: string, end: string) => Math.max(selisih(s
 
 export const hariTelat = (end: string, today = hariIni()) => Math.max(selisih(end, today), 0)
 
+/** Tanggal siap pakai untuk beranda. Akhir pekan = Sabtu sampai Minggu terdekat yang belum lewat. */
+export function pilihanCepat(today = hariIni()) {
+  const besok = geser(today, 1)
+  const sabtu = geser(today, 6 - parseISO(today).getDay())
+  return [
+    { label: 'Besok', a: besok, b: geser(besok, 1) },
+    { label: 'Akhir pekan', a: sabtu, b: geser(sabtu, 1) },
+    { label: '3 hari', a: besok, b: geser(besok, 3) },
+  ]
+}
+
 export function rentangValid(start: string | null | undefined, end: string | null | undefined, today = hariIni()): boolean {
   const pola = /^\d{4}-\d{2}-\d{2}$/
   if (!start || !end || !pola.test(start) || !pola.test(end)) return false

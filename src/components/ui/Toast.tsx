@@ -14,7 +14,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext value={tampil}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-center gap-2">
+      <div aria-live="polite" className="area-toast pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-center gap-2">
         <AnimatePresence>
           {daftar.map((t) => (
             <m.div key={t.id} layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: 0.2 }}

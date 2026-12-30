@@ -77,7 +77,7 @@ test('dua penyewa berebut unit terakhir: hanya satu yang berhasil', async ({ bro
   await menang.getByRole('dialog').getByRole('button', { name: 'Batalkan pesanan' }).click()
   await expect(menang.getByText('Pesanan ini dibatalkan')).toBeVisible()
   await kalah.goto('/alat/canon-ef-70-200mm-l')
-  await expect(kalah.getByText('1 unit kosong')).toBeVisible()
+  await expect(kalah.locator('.tag-flip').first()).toHaveText('1 unit kosong') // label alat utama, bukan "Lensa lainnya"
 })
 
 test('halaman terjaga: tamu, penyewa, dan alamat salah', async ({ page }) => {
@@ -149,4 +149,25 @@ test('admin menambah alat, unit, dan foto; servis mengurangi stok', async ({ pag
   await expect(page.getByText('Unit tersimpan')).toBeVisible()
   await tamu.reload()
   await expect(kartu.getByText('Habis')).toBeVisible()
+})
+
+test('login admin tetap di beranda, dashboard lewat menu akun, keluar tidak kembali ke admin', async ({ page }) => {
+  await page.goto('/masuk')
+  await page.getByLabel('Email').fill(ADMIN[0])
+  await page.getByLabel('Password').fill(ADMIN[1])
+  await page.getByRole('button', { name: 'Masuk', exact: true }).click()
+  await expect(page).toHaveURL('/')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Sewa kamera')
+  await page.getByRole('button', { name: /^Akun / }).click()
+  await page.getByRole('link', { name: 'Dashboard admin' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Ringkasan' })).toBeVisible()
+  await page.getByRole('button', { name: 'Keluar' }).click()
+  await expect(page.getByRole('link', { name: 'Masuk' })).toBeVisible()
+  await expect(page).toHaveURL('/')
+
+  // Penyewa tidak melihat pintu ke dashboard
+  await masuk(page, PENYEWA)
+  await page.getByRole('button', { name: /^Akun / }).click()
+  await expect(page.getByRole('link', { name: 'Pesanan saya' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Dashboard admin' })).toHaveCount(0)
 })

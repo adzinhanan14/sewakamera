@@ -10,6 +10,7 @@ import { useToast } from '../../components/ui/toast-context'
 import { pesanError } from '../../lib/errors'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from './auth-context'
+import { useKeluar } from './useKeluar'
 
 const skema = z.object({
   full_name: z.string().trim().min(2, 'Tulis nama lengkapmu').max(100, 'Nama terlalu panjang'),
@@ -17,7 +18,8 @@ const skema = z.object({
 })
 
 export default function ProfilPage() {
-  const { user, profile, error, signOut } = useAuth()
+  const { user, profile, error } = useAuth()
+  const keluar = useKeluar()
   const qc = useQueryClient()
   const toast = useToast()
   const f = useForm({ resolver: zodResolver(skema), values: { full_name: profile?.full_name ?? '', phone: profile?.phone ?? '' } })
@@ -38,7 +40,7 @@ export default function ProfilPage() {
           <Button type="submit" variant="primary" loading={f.formState.isSubmitting}>Simpan profil</Button>
         </form>
       )}
-      <div className="mt-10 border-t border-line pt-6"><Button onClick={() => void signOut()}><LogOut className="size-4" aria-hidden />Keluar</Button></div>
+      <div className="mt-10 border-t border-line pt-6"><Button onClick={() => void keluar()}><LogOut className="size-4" aria-hidden />Keluar</Button></div>
     </main>
   )
 }

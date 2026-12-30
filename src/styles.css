@@ -47,6 +47,14 @@
 @utility num { font-variant-numeric: tabular-nums; }
 @utility container-page { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
 
+/* Ruang untuk bar yang menempel di bawah layar HP */
+@media (max-width: 1023px) {
+  body:has([data-bar-bawah]) footer { padding-bottom: 84px; }
+  body:has([data-bar-bawah]) .area-toast { bottom: 92px; }
+}
+/* Judul tujuan tautan # tidak tertutup header */
+[id] { scroll-margin-top: 88px; }
+
 /* ---------- Dialog (panel bawah di HP) ---------- */
 dialog.sheet {
   margin: auto auto 0;
@@ -109,6 +117,10 @@ a:hover > .hang, a:focus-visible > .hang { animation: sway 700ms ease-in-out; }
 @keyframes block-in { from { transform: scaleX(0); } }
 .skeleton { background: #e3e7ea; animation: pulse-soft 1.3s ease-in-out infinite alternate; }
 @keyframes pulse-soft { to { opacity: 0.45; } }
+/* Tanya jawab membuka mengikuti tinggi isinya; browser lama langsung terbuka */
+.buka-halus { interpolate-size: allow-keywords; }
+.buka-halus::details-content { block-size: 0; overflow: clip; transition: block-size 200ms var(--ease-out), content-visibility 200ms allow-discrete; }
+.buka-halus[open]::details-content { block-size: auto; }
 .tick { display: inline-block; animation: tick 200ms var(--ease-out); }
 @keyframes tick { from { transform: translateY(0.45em); opacity: 0; } }
 
